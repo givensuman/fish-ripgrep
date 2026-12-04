@@ -1,41 +1,37 @@
-<div align="center">
-  <img alt="fish-ripgrep" src="./assets/logo.png" height="200" />
-</div>
+![fish-ripgrep logo](./assets/logo.png)
 
 # fish-ripgrep
 
-A `ripgrep` plugin for the Fish shell.
-
-### Installation
+## Installation
 
 Install with [fisher](https://github.com/jorgebucaran/fisher):
 
-```shell
+```fish
 fisher install givensuman/fish-ripgrep
 ```
 
-### Usage
+## Usage
 
-Replaces `grep` with `rg`. To run the normal `grep` command, use `rgrep`.
+In interactive shells, `grep` is replaced with `rg`. Use `rgrep` to run the original `grep`. Scripts and other non-interactive shells are not affected. Note that `rg` does not accept the same options as `grep`. For example, `-E` selects a text encoding.
 
-| Variable       | Description                            | Default                                       |
-| -------------- | -------------------------------------- | --------------------------------------------- |
-| ripgrep_params | `rg` params to be used with every call | `--smart-case --hidden --follow --no-heading` |
+| Command | Runs | Description |
+| --- | --- | --- |
+| `rga` | `rg --no-ignore` | Search all files |
+| `rgc` | `rg --count` | Count matching lines per file |
+| `rgf` | `rg --files` | List the files that would be searched |
+| `rgi` | `rg --ignore-case` | Search without regard to case |
+| `rgl` | `rg --files-with-matches` | List only the files with matches |
 
-### Aliases
+## Configuration
 
-| Alias | Command                   | Description                           |
-| ----- | ------------------------- | ------------------------------------- |
-| rga   | `rg --no-ignore`          | Search all files                      |
-| rgc   | `rg --count`              | Count matching lines per file         |
-| rgf   | `rg --files`              | List files that would be searched     |
-| rgi   | `rg --ignore-case`        | Search with case-insensitive matching |
-| rgl   | `rg --files-with-matches` | List only files containing matches    |
+| Variable | Description | Default |
+| --- | --- | --- |
+| `ripgrep_params` | Options for every `rg` call | `--smart-case --hidden --follow --no-heading` |
 
-### Requirements
+## Requirements
 
 Just requires [ripgrep](https://github.com/BurntSushi/ripgrep)!
 
-### License
+## License
 
 [MIT](./LICENSE)
